@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { randomBytes } from 'node:crypto'
-import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { mkdtemp, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { test, type TestContext } from 'node:test'
@@ -11,9 +11,13 @@ import { releases } from '../electron/releases'
 import { installGame, launchArgs, releaseIds, sha256, trustedAssetUrl } from '../electron/security'
 
 async function scratch(t: TestContext) {
-  const root = await mkdtemp(join(tmpdir(), 'vanta-security-'))
+  // Windows CI may use an 8.3 alias for TEMP. Use the same canonical directory
+  // as the installer before testing the extractor's strict path checks.
+  const parent = await realpath(tmpdir())
+  const root = await mkdtemp(join(parent, 'vanta-security-'))
   t.after(async () => {
-    assert.equal(dirname(resolve(root)), resolve(tmpdir()))
+    assert.equal(dirname(resolve(root)), parent)
+    assert.equal(await realpath(root), root)
     await rm(root, { recursive: true, force: true, maxRetries: 3 })
   })
   return root

@@ -37,6 +37,8 @@ jobs:
         run: npm test
 
       - name: Package portable executable
+        env:
+          ELECTRON_BUILDER_COMPRESSION_LEVEL: '3'
         run: npm run dist
 
       - name: Calculate SHA-256
