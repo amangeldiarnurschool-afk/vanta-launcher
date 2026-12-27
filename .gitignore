@@ -1,0 +1,10 @@
+node_modules/
+.tools/
+out/
+dist/
+.artifacts/
+coverage/
+*.log
+*.local
+.env*
+Thumbs.db

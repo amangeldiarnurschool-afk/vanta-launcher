@@ -1,0 +1,58 @@
+name: VANTA portable for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          cache: npm
+
+      - name: Install dependencies from the lockfile
+        run: npm ci
+
+      - name: Prepare the pinned Electron runtime
+        run: node node_modules/electron/install.js
+
+      - name: Type-check sources
+        run: npx tsc --noEmit
+
+      - name: Run tests
+        run: npm test
+
+      - name: Package portable executable
+        run: npm run dist
+
+      - name: Calculate SHA-256
+        shell: pwsh
+        run: |
+          $files = @(Get-ChildItem -LiteralPath dist -Filter 'VANTA-*-x64.exe' -File)
+          if ($files.Count -ne 1) { throw "Expected one portable executable, found $($files.Count)" }
+          $digest = (Get-FileHash -LiteralPath $files[0].FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$digest  $($files[0].Name)" | Set-Content -LiteralPath dist/SHA256SUMS -Encoding ascii
+
+      - name: Upload the executable and checksum
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: VANTA-Windows-x64
+          path: |
+            dist/VANTA-*-x64.exe
+            dist/SHA256SUMS
+          if-no-files-found: error
+          compression-level: 0

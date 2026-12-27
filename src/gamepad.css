@@ -1,0 +1,4 @@
+.pad-input :focus {
+  outline: 2px solid #fff !important;
+  outline-offset: -2px !important;
+}

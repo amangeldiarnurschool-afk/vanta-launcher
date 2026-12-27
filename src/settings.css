@@ -1,0 +1,87 @@
+.pref-page > section { max-width: 1100px; margin: 0 auto; padding-bottom: 28px }
+.pref-page h1 { font-size: clamp(29px,2.4vw,40px); letter-spacing: -.05em; font-weight: 660; margin: 8px 0 28px }
+.pref-layout { display: grid; grid-template-columns: clamp(215px,19vw,260px) minmax(0,1fr); gap: 28px; align-items: start }
+.pref-layout nav { position: sticky; top: 0; display: grid; gap: 5px }
+.pref-layout nav button {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 17px;
+  border-radius: 10px;
+  color: #a7a7b0;
+  font-size: 14px;
+  font-weight: 530;
+  text-align: left;
+}
+.pref-layout nav button[aria-pressed=true] { color: white }
+.pref-layout nav button:hover { color: white; background: #ffffff07 }
+.pref-layout nav button svg:nth-of-type(2) { margin-left: auto }
+.pref-layout nav button span { position: absolute; inset: 0; border-radius: inherit; background: #1a1a20; border: 1px solid #ffffff14; z-index: -1 }
+.pref-panel { padding: clamp(24px,2.35vw,36px) }
+.pref-panel > h2 { font-size: 21px; font-weight: 620; border-bottom: 1px solid #ffffff14; padding-bottom: 22px; margin-bottom: 25px }
+.pref-panel h3 { font-size: 16px; font-weight: 610; letter-spacing: -.025em; line-height: 1.45 }
+.pref-panel h3 svg { margin-right: 6px; vertical-align: -.21em }
+.pref-panel p { margin-top: 7px; color: #8e8e98; font-size: 13px; line-height: 1.65 }
+.pref-section { padding-top: 26px; margin-top: 28px; border-top: 1px solid #ffffff14 }
+.pref-avatar, .pref-form > div, .pref-level-header, .pref-folder, .pref-actions, .pref-network {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pref-avatar { gap: 21px }
+.pref-photo { position: relative; display: flex; border-radius: 50% }
+.pref-photo > span:last-child {
+  position: absolute;
+  right: -2px;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 100%;
+  color: #050507;
+  background: white;
+  border: 3px solid #121216;
+  transition: transform .18s;
+}
+.pref-photo:hover > span:last-child { transform: scale(1.12) }
+.pref-avatar h3 { font-size: 22px; letter-spacing: -.04em; overflow-wrap: anywhere }
+.pref-avatar p { margin-top: 2px }
+.pref-avatar .icon-btn { margin-left: auto }
+.pref-form { margin-top: 24px }
+.pref-form label { display: block; font-weight: 560; font-size: 13px; margin-bottom: 10px }
+.pref-form .field { flex: 1; min-width: 0; background: #0a0a0d }
+.pref-form .btn { min-height: 40px }
+.pref-form p { margin-top: 11px; font-size: 12px }
+.pref-level-header { justify-content: space-between }
+.pref-level-header span { font-size: 13px; color: #b9b9c3; font-variant-numeric: tabular-nums }
+.pref-level { background: #ffffff12; height: 6px; margin: 18px 0 14px; border-radius: 4px; overflow: hidden }
+.pref-level > div { background: repeating-linear-gradient(-55deg,#fff 0 3px,#bebec6 3px 5px); height: 100%; border-radius: inherit }
+.pref-folder {
+  margin-top: 16px;
+  padding: 9px 10px 9px 15px;
+  border-radius: 10px;
+  background: #0a0a0d;
+  border: 1px solid #ffffff0f;
+  color: #d4d4dc;
+  font-size: 13px;
+}
+.pref-folder > svg { color: #8e8e98 }
+.pref-folder > span { flex: 1; overflow-wrap: anywhere; user-select: text }
+.pref-folder .btn { min-height: 34px; color: white }
+.pref-folder .icon-btn { width: 30px; height: 30px }
+.pref-actions { margin-top: 18px; flex-wrap: wrap }
+.pref-key {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 490;
+  letter-spacing: 0;
+  color: #b9b9c3;
+  margin-left: 10px;
+}
+.pref-network { justify-content: space-between; gap: 30px }
+.pref-spin { animation: pref-spin 1.2s linear infinite }
+@keyframes pref-spin { to { transform: rotate(360deg) } }

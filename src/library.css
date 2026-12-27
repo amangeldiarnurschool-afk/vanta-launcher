@@ -1,0 +1,206 @@
+.lib-shell {
+  display: grid;
+  grid-template-columns: 280px minmax(0,1fr);
+  height: 100%;
+  --lib-gap: clamp(28px,3vw,62px);
+}
+.lib-shell > aside {
+  min-height: 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #050507;
+  border-right: 1px solid #ffffff14;
+}
+.lib-head, .lib-head h2, .lib-search, .lib-tabs, .lib-list button, .lib-main-controls, .lib-status,
+.lib-stats > *, .lib-files > div, .lib-files > p, .lib-empty > div, .lib-art-picker span, .lib-check strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lib-head { padding: 22px 14px 18px 20px; justify-content: space-between }
+.lib-head h2 { font-size: 18px; font-weight: 610; letter-spacing: -.035em }
+.lib-head span { font-size: 12px; color: #8e8e98; font-weight: 500; letter-spacing: 0 }
+.lib-head .icon-btn { width: 29px; height: 29px }
+.lib-search {
+  margin: 0 15px;
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid #ffffff14;
+  border-radius: 9px;
+  background: #121216;
+  color: #8e8e98;
+  flex: none;
+}
+.lib-search button { display: flex }
+.lib-search input { flex: 1; min-width: 0; outline: none; background: transparent; border: none; color: #fff; font-size: 13px }
+.lib-search:focus-within { border-color: #ffffff40 }
+.lib-tabs { flex: none; padding: 10px 16px 0; gap: 0; justify-content: space-between; border-bottom: 1px solid #ffffff10 }
+.lib-tabs button {
+  position: relative;
+  font-size: 11px;
+  color: #8e8e98;
+  letter-spacing: -.012em;
+  font-weight: 540;
+  padding: 12px 2px;
+}
+.lib-tabs button:hover, .lib-tabs button[aria-pressed=true] { color: #fff }
+.lib-tabs span { position: absolute; inset: auto 0 0; height: 2px; background: white; border-radius: 2px }
+.lib-list { flex: 1; min-height: 0; overflow: auto; padding: 12px 10px }
+.lib-list > p { font-size: 13px; color: #8e8e98; text-align: center; padding: 26px 8px }
+.lib-list button {
+  width: 100%;
+  text-align: left;
+  color: #adadb7;
+  padding: 8px 12px 8px 8px;
+  margin-bottom: 2px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition: background .2s,color .2s,border-color .2s;
+}
+.lib-list button[aria-pressed=true] { background: #1a1a20; color: white; border-color: #ffffff12 }
+.lib-list button:hover { color: white; background: #1a1a20; border-color: #ffffff40 }
+.lib-list img { width: 30px; height: 30px; border-radius: 6px; object-fit: cover; filter: grayscale(1) }
+.lib-list .lib-game-icon { object-fit: contain }
+.lib-list button > span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; font-weight: 530 }
+.lib-list button > svg { color: #8e8e98 }
+.lib-list i, .lib-status i { width: 6px; height: 6px; background: #ddd; border-radius: 50% }
+.lib-list i.running, .lib-status i { background: white; box-shadow: 0 0 10px #fffa; animation: lib-pulse 1.6s ease-in-out infinite alternate }
+.lib-scan { padding: 14px 15px 18px; border-top: 1px solid #ffffff14 }
+.lib-scan .btn { width: 100% }
+.lib-spin { animation: lib-spin 1.3s linear infinite }
+@keyframes lib-spin { to { transform: rotate(360deg) } }
+@keyframes lib-pulse { from { opacity: .45 } }
+
+.lib-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 0;
+  overflow: auto;
+  background: radial-gradient(ellipse at 50% 22%, #18181c, transparent 65%);
+}
+.lib-empty h2 { font-size: clamp(24px,2vw,34px); font-weight: 620; letter-spacing: -.045em }
+.lib-empty p { color: #8e8e98; margin-top: -4px }
+.lib-empty > div:last-child { margin-top: 13px }
+.lib-empty .lib-stack {
+  display: grid;
+  grid-template-areas: "art";
+  margin-bottom: 32px;
+  isolation: isolate;
+}
+.lib-stack img {
+  width: clamp(126px,11vw,180px);
+  aspect-ratio: .76;
+  grid-area: art;
+  border-radius: 12px;
+  border: 1px solid #ffffff24;
+  box-shadow: 0 18px 52px #0009;
+  object-fit: cover;
+  filter: grayscale(1) brightness(.7);
+}
+.lib-stack img:first-child { transform: translate(-64%,8%) rotate(-14deg) }
+.lib-stack img:last-child { transform: translate(64%,8%) rotate(14deg) }
+.lib-stack img:nth-child(2) { z-index: 1; filter: grayscale(1) }
+.lib-detail { min-height: 0; height: 100%; overflow-y: auto; overflow-x: hidden; padding-bottom: 60px }
+.lib-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(225px,34vh,490px);
+  display: flex;
+  align-items: end;
+  padding: 40px var(--lib-gap) 6px;
+  overflow: hidden;
+}
+.lib-banner, .lib-hero::after { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1 }
+.lib-banner { object-fit: cover; filter: grayscale(1); object-position: center 36% }
+.lib-hero::after {
+  content: "";
+  background: linear-gradient(0deg,#0a0a0d,rgba(10,10,13,.59) 33%,transparent 85%),
+    linear-gradient(90deg,rgba(10,10,13,.64),transparent 85%);
+}
+.lib-hero h1 {
+  font-size: clamp(38px,4.5vw,84px);
+  line-height: 1.08;
+  letter-spacing: -.058em;
+  font-weight: 720;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.lib-hero .lib-long { font-size: clamp(31px,3vw,56px) }
+.lib-category {
+  font-size: 11px;
+  font-weight: 630;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  color: #d1d1d7;
+  white-space: pre-wrap;
+}
+.lib-info { padding: 22px var(--lib-gap) }
+.lib-main-controls { gap: 8px; margin-bottom: 25px }
+.lib-main-controls .btn {
+  height: 46px;
+  min-width: 170px;
+  letter-spacing: .045em;
+  font-size: 13px;
+  font-weight: 710;
+  padding-inline: 26px;
+}
+.lib-main-controls .icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #121216;
+  border: 1px solid #ffffff14;
+}
+.lib-main-controls .icon-btn:hover { background: #1a1a20; border-color: #ffffff40 }
+.lib-status { font-size: 13px; color: #8e8e98; margin-right: auto; margin-left: 16px; gap: 7px }
+.lib-status.running { color: white }
+.lib-stats {
+  display: grid;
+  grid-template-columns: .8fr 1fr 1fr;
+  padding: 22px 0;
+  border-block: 1px solid #ffffff14;
+}
+.lib-stats > * { padding: 4px 0; text-align: left; gap: 13px; color: #fff; font-size: 14px; font-weight: 540 }
+.lib-stats > * + * { border-left: 1px solid #ffffff14; padding-left: clamp(15px,2vw,36px) }
+.lib-stats > * > svg { color: #8e8e98; width: 20px; stroke-width: 1.65 }
+.lib-stats button svg:last-child { margin-left: auto; width: 15px }
+.lib-stats button:hover:not(:disabled) svg { color: white }
+.lib-stats button:disabled { opacity: 1 }
+.lib-stats p { font-weight: 450; font-size: 12px; color: #8e8e98; margin-bottom: 5px }
+.lib-stats span { font-variant-numeric: tabular-nums }
+.lib-verified {
+  display: inline-flex;
+  background: white;
+  color: #050507;
+  border-radius: 5px;
+  padding: 4px 7px;
+  font-size: clamp(9px,.72vw,11px);
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: .025em;
+  white-space: nowrap;
+}
+.lib-stats small { color: #8e8e98 }
+.lib-info h2 { font-size: 18px; letter-spacing: -.025em; font-weight: 610; margin: 28px 0 12px }
+.lib-about p, .lib-copy { color: #aaaab4; font-size: 14px; line-height: 1.65; max-width: 900px; overflow-wrap: anywhere }
+.lib-files > div { flex-wrap: wrap }
+.lib-files > p { color: #aaaab4; font-size: 13px; margin-bottom: 15px; user-select: text; overflow-wrap: anywhere }
+.lib-files .btn { font-size: 13px }
+.lib-art-picker { display: flex; gap: 10px; margin-bottom: 12px }
+.lib-art-picker button { flex: 1; border: 1px solid #ffffff14; border-radius: 9px; overflow: hidden; background: #0a0a0d }
+.lib-art-picker button:hover { border-color: #ffffff40 }
+.lib-art-picker img { width: 100%; height: 130px; object-fit: cover; filter: grayscale(1) }
+.lib-art-picker span { justify-content: center; padding: 14px 2px; font-weight: 550; font-size: 13px }
+.lib-check { display: grid; gap: 12px }
+.lib-check code { display: block; user-select: text; font-size: 13px; line-height: 1.6; margin-top: 6px; overflow-wrap: anywhere }
+.lib-check span { font-weight: 550; color: #8e8e98; font-size: 11px }
+@media (max-width: 1210px) {
+  .lib-stats > * { font-size: 13px; gap: 9px }
+  .lib-files .btn { font-size: 12px; padding-inline: 12px }
+}

@@ -1,0 +1,68 @@
+{
+  "name": "vanta-launcher",
+  "productName": "VANTA",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VANTA — игровой лаунчер для Windows",
+  "author": "VANTA",
+  "main": "out/main/main.cjs",
+  "scripts": {
+    "build": "tsc --noEmit && vite build && node scripts/bundle.mjs",
+    "start": "npm run build && electron .",
+    "dev": "npm run start",
+    "test": "tsx --test tests/*.test.ts",
+    "smoke": "node scripts/smoke.mjs",
+    "dist": "npm run build && electron-builder --win portable --x64 --publish never"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/unbounded": "^5.2.5",
+    "@types/adm-zip": "^0.5.7",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "esbuild": "^0.27.0",
+    "framer-motion": "^12.23.24",
+    "lucide-react": "^0.577.0",
+    "playwright": "1.66.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.0"
+  },
+  "build": {
+    "appId": "games.vanta.launcher",
+    "productName": "VANTA",
+    "artifactName": "VANTA-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "compression": "normal",
+    "npmRebuild": false,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "asarUnpack": [
+      "out/main/discovery.cjs"
+    ]
+  }
+}

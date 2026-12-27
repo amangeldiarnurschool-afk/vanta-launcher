@@ -1,0 +1,136 @@
+.feed-page > section { max-width: 1160px; margin: 0 auto; padding-bottom: 38px }
+.feed-header, .feed-nav, .feed-post header, .feed-post footer, .feed-post footer button, .feed-post footer span,
+.feed-comments > div, .feed-comments form, .feed-kinds, .feed-compose footer, .feed-attach, .feed-topics h2,
+.feed-topics small {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.feed-header { justify-content: space-between; margin: 8px 0 15px }
+.feed-header h1 { font-size: clamp(29px,2.4vw,40px); letter-spacing: -.05em; font-weight: 660 }
+.feed-nav { gap: 26px; border-bottom: 1px solid #ffffff14; margin-bottom: 24px }
+.feed-nav button { color: #8e8e98; position: relative; padding: 16px 0; font-weight: 540; transition: color .2s }
+.feed-nav button:hover, .feed-nav button[aria-pressed=true] { color: #fff }
+.feed-nav span { position: absolute; height: 2px; inset: auto 0 -1px; background: white; border-radius: 3px }
+.feed-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: minmax(0,1fr) clamp(285px,24vw,338px);
+  align-items: start;
+}
+.feed-list { display: grid; gap: 19px; grid-template-columns: minmax(0,1fr) }
+.feed-grid aside { position: sticky; top: 0 }
+.feed-grid aside > p { font-size: 13px; color: #8e8e98; line-height: 1.6; margin: 16px 12px }
+.feed-topics { padding: 23px 23px 6px }
+.feed-topics h2 { font-size: 17px; font-weight: 610; letter-spacing: -.03em; margin-bottom: 4px }
+.feed-topics button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 17px 0;
+  font-size: 14px;
+  font-weight: 510;
+  line-height: 1.5;
+  color: #d6d6dc;
+  transition: color .2s;
+}
+.feed-topics button > span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.feed-topics button + button { border-top: 1px solid #ffffff14 }
+.feed-topics button:hover { color: white }
+.feed-topics small { margin-top: 10px; font-size: 12px; gap: 7px; color: #8e8e98 }
+.feed-topics small svg:nth-child(2) { margin-left: 10px }
+
+.feed-post {
+  padding: clamp(19px,1.85vw,28px) clamp(19px,1.85vw,28px) 12px;
+  scroll-margin-top: 24px;
+  overflow-wrap: anywhere;
+}
+.feed-post header strong { font-size: 14px; font-weight: 600 }
+.feed-post header time { display: block; font-size: 12px; color: #8e8e98; margin-top: 4px }
+.feed-post header > span:last-child {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 520;
+  border: 1px solid #ffffff0d;
+  background: #ffffff08;
+  color: #bcbcc4;
+  border-radius: 7px;
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+.feed-post h2 { margin: 21px 0 9px; font-size: clamp(19px,1.55vw,24px); font-weight: 620; line-height: 1.28; letter-spacing: -.032em }
+.feed-post > p { font-size: 14px; line-height: 1.65; color: #b9b9c3; white-space: pre-wrap }
+.feed-post :is(h2,p) { user-select: text }
+.feed-image {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  overflow: hidden;
+  position: relative;
+  border-radius: 10px;
+  aspect-ratio: 2.22;
+  cursor: zoom-in;
+}
+.feed-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  transition: transform .45s;
+}
+.feed-image:hover img { transform: scale(1.04) }
+.feed-image span {
+  opacity: 0;
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: #05050780;
+  border-radius: 8px;
+  backdrop-filter: blur(12px);
+  transition: opacity .2s;
+}
+.feed-image:hover span { opacity: 1 }
+.v-sheet.wide:has(.feed-photo-large) { width: min(92vw,1500px); overflow: hidden }
+.feed-photo-large { display: block; width: 100%; max-height: calc(88vh - 110px); object-fit: contain; filter: grayscale(1) }
+.feed-post footer { margin-top: 11px; gap: 18px }
+.feed-post footer button { padding: 8px 0; gap: 7px; color: #aaaab4; min-width: 40px; font-size: 13px; font-weight: 540 }
+.feed-post footer button:hover, .feed-post footer button[aria-pressed=true], .feed-post footer button[aria-expanded=true] { color: white }
+.feed-comments { overflow: hidden }
+.feed-comments > div, .feed-comments form { padding: 14px 0; gap: 12px }
+.feed-comments > div { align-items: flex-start; border-top: 1px solid #ffffff0f }
+.feed-comments strong { display: block; font-size: 13px; font-weight: 600; margin-top: 1px }
+.feed-comments p { margin-top: 5px; font-size: 13px; color: #b9b9c3; line-height: 1.55 }
+.feed-comments form .field { flex: 1; min-width: 0; font-size: 13px }
+.feed-compose { display: grid; gap: 14px }
+.feed-kinds { gap: 7px; margin-bottom: 4px }
+.feed-kinds button {
+  padding: 9px 14px;
+  background: #ffffff08;
+  color: #aaaab4;
+  border: 1px solid #ffffff0e;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 530;
+}
+.feed-kinds button:hover { color: white; border-color: #ffffff40 }
+.feed-kinds button[aria-pressed=true] { color: white; background: #ffffff15; border-color: #ffffff29 }
+.feed-compose .field { width: 100% }
+.feed-compose textarea.field { min-height: 126px; max-height: 38vh; resize: vertical; padding-block: 13px; line-height: 1.6 }
+.feed-attach { padding: 16px; border: 1px dashed #ffffff2e; border-radius: 9px; font-size: 13px }
+.feed-attach span { margin-left: auto; font-size: 12px; color: #8e8e98 }
+.feed-attach:hover { background: #1a1a20; border-color: #ffffff45 }
+.feed-preview { position: relative }
+.feed-preview img { width: 100%; height: 140px; object-fit: contain; border-radius: 8px; filter: grayscale(1); background: #0a0a0d }
+.feed-preview .icon-btn { position: absolute; top: 7px; right: 7px; background: #050507bf }
+.feed-compose footer { justify-content: space-between; padding-top: 9px }
+.feed-compose footer p { font-size: 12px; color: #8e8e98; line-height: 1.6 }
